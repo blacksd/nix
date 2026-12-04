@@ -14,6 +14,26 @@
         # Surface the custom "designation" node label as a role, so nodes
         # labelled designation=sharedxl show "sharedxl" in the ROLES column.
         node_roles.label_keys = ["designation"];
+        # Extra node columns for blue/green node pools. Paths are JSON
+        # Pointers, so "/" inside a label key is escaped as "~1".
+        views.nodes.columns = [
+          {
+            name = "COLOR";
+            path = "/metadata/labels/cloud.hivemq.com~1nodepool-color";
+          }
+          {
+            name = "POOL-DESIGNATION";
+            path = "/metadata/labels/cloud.hivemq.com~1nodepool-designation";
+          }
+          {
+            name = "DESIGNATION";
+            path = "/metadata/labels/designation";
+          }
+          {
+            name = "RETIRING";
+            path = "/metadata/labels/cloud.hivemq.com~1nodepool-retiring";
+          }
+        ];
       };
     };
 

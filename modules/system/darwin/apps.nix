@@ -84,6 +84,7 @@
       "tmpdisk"
       "daisydisk"
       "hiddenbar"
+      "betterdisplay"
 
       # Let's work
       "visual-studio-code"

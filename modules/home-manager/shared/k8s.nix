@@ -19,6 +19,7 @@
         "pv-migrate"
         "resource-capacity"
         "stern"
+        "upgrade-check"
         "view-cert"
         "view-secret"
         "who-can"

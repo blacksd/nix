@@ -27,12 +27,14 @@
     _1password-cli
     yubikey-manager
     gitleaks
+    sslscan
 
     # Utils
     go-task
     docker-client
     shellcheck
     act
+    gomplate
 
     # General Tools
     gh
