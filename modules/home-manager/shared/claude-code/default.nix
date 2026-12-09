@@ -18,6 +18,13 @@
   # Hosts append their own sections through `extraContext`.
   contextSections = ["principles.md" "style.md" "tooling.md"];
   baseContext = lib.concatMapStringsSep "\n" (f: lib.readFile (./context + "/${f}")) contextSections;
+
+  # Stop hook that periodically asks Claude to run the kb-update skill.
+  kbCheckpoint = pkgs.writeShellApplication {
+    name = "kb-checkpoint";
+    runtimeInputs = [pkgs.jq pkgs.coreutils pkgs.findutils];
+    text = lib.readFile ./hooks/kb-checkpoint.sh;
+  };
 in {
   options.programs.claude-code.extraContext = lib.mkOption {
     type = lib.types.lines;
@@ -65,6 +72,20 @@ in {
         # Use the flicker-free fullscreen renderer (required for autoScrollEnabled)
         tui = "fullscreen";
 
+        # Central knowledge base: the kb-update skill writes there, and the
+        # Stop hook nudges it every KB_CHECKPOINT_TURNS turns (default 20).
+        permissions.allow = ["Edit(~/KB/**)"];
+        hooks.Stop = [
+          {
+            hooks = [
+              {
+                type = "command";
+                command = "${kbCheckpoint}/bin/kb-checkpoint";
+              }
+            ];
+          }
+        ];
+
         # Plugins available on every host. Claude Code fetches and updates the
         # plugin code itself from the marketplaces below.
         enabledPlugins = {
@@ -86,6 +107,8 @@ in {
           };
         };
       };
+
+      skills.kb-update = ./skills/kb-update;
 
       # MCP servers available on every host. Host-specific ones live in
       # hosts/<host>/home-manager/claude-code.nix.

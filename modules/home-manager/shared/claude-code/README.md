@@ -13,6 +13,8 @@ claude-code/
 │   └── tooling.md
 ├── settings/
 │   └── ccstatusline.settings.json
+├── skills/kb-update/SKILL.md    # records durable knowledge into ~/KB
+├── hooks/kb-checkpoint.sh       # Stop hook: nudges kb-update every N turns
 └── README.md
 ```
 
@@ -29,6 +31,8 @@ Everything in this directory is consumed by this module only. Host modules (`hos
 | `~/.claude/settings.json` | `programs.claude-code.settings` (store symlink) | No: `/config`, `/plugin` and "always allow" rules do not persist. Change the Nix config instead. |
 | `~/.claude/CLAUDE.md` | `programs.claude-code.context`, built from `context/*.md` plus `extraContext` | No |
 | Plugins and upstream skills | `settings.enabledPlugins`; third-party marketplaces via `settings.extraKnownMarketplaces` (shared: context7, typesafe; Cydonia adds slack, code-review, ponytail) | Plugin code is fetched and updated by Claude Code itself |
+| Shared skills (`kb-update`) | `programs.claude-code.skills` | No |
+| KB checkpoint | `settings.hooks.Stop` runs `kb-checkpoint` (a `writeShellApplication`); every `KB_CHECKPOINT_TURNS` turns (default 20) it blocks the stop once and asks Claude to run `kb-update`. Counters live in `$XDG_STATE_HOME/claude-kb-checkpoint/`. `settings.permissions.allow` gets `Edit(~/KB/**)`. | Counters only |
 | Private skills | a sops template rendered into `~/.claude/skills/<name>/SKILL.md` | No |
 | MCP servers | `programs.claude-code.mcpServers`, shared here and per host | No |
 | ccstatusline | activation script, writable copy | Yes: ccstatusline migrates the schema in place |

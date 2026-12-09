@@ -11,10 +11,6 @@
     # in `brews`/`casks` below; official taps (homebrew/*) are always trusted.
     taps = [
       {
-        name = "stablyai/orca";
-        trusted = true;
-      }
-      {
         name = "hivemq/mqtt-cli";
         trusted = true;
       }
@@ -24,10 +20,6 @@
       }
       {
         name = "skyhook-io/tap";
-        trusted = true;
-      }
-      {
-        name = "omnigent-ai/tap";
         trusted = true;
       }
     ];
@@ -40,7 +32,6 @@
       "tfenv" # TODO: This should be a nixpkg
       "radar"
       "sem-cli"
-      "omnigent-ai/tap/omnigent"
       "ykman"
       "llama.cpp"
     ];
@@ -55,7 +46,6 @@
 
       # AI
       "llama-app"
-      "stablyai/orca/orca"
 
       # Let's work
       "anomaly-hex"

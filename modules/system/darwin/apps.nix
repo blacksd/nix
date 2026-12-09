@@ -67,6 +67,10 @@
         name = "k8sgpt-ai/k8sgpt";
         trusted = true;
       }
+      {
+        name = "stablyai/orca";
+        trusted = true;
+      }
     ];
 
     # `brew install`
@@ -93,6 +97,9 @@
       "tailscale-app"
       "google-drive"
       "localsend"
+
+      # AI
+      "stablyai/orca/orca"
 
       # Let's try to survive the day
       # "background-music" # TODO: needs Rosetta
