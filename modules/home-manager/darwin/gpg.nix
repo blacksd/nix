@@ -45,5 +45,8 @@ in {
 
   home.activation.gpgTapNotifierScdaemon = lib.hm.dag.entryAfter ["writeBoundary"] ''
     run install -D -m 0755 ${scdaemonWrapper} "${config.home.homeDirectory}/.local/libexec/scdaemon"
+    # The agent reads this plain path from its app-group defaults; unset, it falls back to MacGPG2.
+    run /usr/bin/defaults write "${config.home.homeDirectory}/Library/Group Containers/PXSBYN8444.com.palantir.gpg-tap-notifier/Library/Preferences/PXSBYN8444.com.palantir.gpg-tap-notifier" \
+      scdaemonPath -string "${config.home.homeDirectory}/.local/libexec/scdaemon"
   '';
 }

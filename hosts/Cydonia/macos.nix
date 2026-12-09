@@ -89,6 +89,7 @@ in {
       "/Applications/iTerm.app"
       "${home}/Applications/Home Manager Apps/WezTerm.app"
       "/Applications/Visual Studio Code.app"
+      "/Applications/Orca.app"
       "/Applications/xca.app"
       "/Applications/KeyStore Explorer.app"
       "/Applications/LocalSend.app"
