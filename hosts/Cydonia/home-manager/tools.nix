@@ -67,7 +67,7 @@
     ctlptl
     argocd
     herdr.packages.${pkgs.stdenv.hostPlatform.system}.herdr
-    # sofka installed via programs.sofka HM module (see home-manager/k8s.nix)
+    # sofka installed via programs.sofka HM module (see modules/home-manager/darwin/sofka.nix)
 
     # AI tools
     # open-webui

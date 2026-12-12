@@ -9,5 +9,6 @@
     ./core.nix
     ./gpg.nix
     ./macos.nix
+    ./sofka.nix
   ];
 }

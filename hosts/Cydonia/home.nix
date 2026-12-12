@@ -1,10 +1,7 @@
-{sofka, ...}: {
+{...}: {
   # Host-specific home-manager overrides for Cydonia
   imports = [
     ../../modules/home-manager/darwin
-
-    # Upstream flake-provided HM modules
-    sofka.homeManagerModules.default
 
     # Host-specific HM modules
     ./home-manager/ai.nix

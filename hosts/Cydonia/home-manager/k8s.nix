@@ -4,8 +4,6 @@
 
   programs = {
     sofka = {
-      enable = true;
-      skin.name = "dracula";
       settings = {
         journal = {
           enabled = true;
