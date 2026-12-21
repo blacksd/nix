@@ -28,7 +28,7 @@
       "calibre"
       "dropbox"
       "headlamp"
-      "balenaetcher"
+      "etcher"
       "steam"
       "freelens"
       "audacity"
