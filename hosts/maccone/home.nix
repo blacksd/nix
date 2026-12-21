@@ -9,6 +9,7 @@
     ./home-manager/gaming.nix
     ./home-manager/k8s.nix
     ./home-manager/macos.nix
+    ./home-manager/ntfy.nix
     ./home-manager/ssh.nix
   ];
 }
